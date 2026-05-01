@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.4.29)  1 MAY 2026 22:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.4.29)  2 MAY 2026 00:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -256,24 +256,39 @@ Overfull \hbox (2.40562pt too wide) in paragraph at lines 25--26
 
 [1
 
-{C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2] [3] [4] (main.bbl [5]) [6] (main.aux)
+{C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2] [3]
+Package epstopdf Info: Source file: <Context_Fragmentation_Diagram.eps>
+(epstopdf)                    date: 2026-05-02 00:17:45
+(epstopdf)                    size: 216680 bytes
+(epstopdf)             Output file: <Context_Fragmentation_Diagram-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-05-02 00:21:27
+(epstopdf)                    size: 311738 bytes
+(epstopdf)             Command: <miktex-epstopdf --outfile=Context_Fragmentation_Diagram-eps-converted-to.pdf Context_Fragmentation_Diagram.eps>
+(epstopdf)             \includegraphics on input line 99.
+Package epstopdf Info: Output file is already uptodate.
+<Context_Fragmentation_Diagram-eps-converted-to.pdf, id=23, 828.09375pt x 316.18124pt>
+File: Context_Fragmentation_Diagram-eps-converted-to.pdf Graphic file (type pdf)
+<use Context_Fragmentation_Diagram-eps-converted-to.pdf>
+Package pdftex.def Info: Context_Fragmentation_Diagram-eps-converted-to.pdf  used on input line 99.
+(pdftex.def)             Requested size: 347.12354pt x 132.5395pt.
+ [4 <./Context_Fragmentation_Diagram-eps-converted-to.pdf>] (main.bbl [5]) [6] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3504 strings out of 467871
- 58628 string characters out of 5418376
- 471017 words of memory out of 5000000
- 32386 multiletter control sequences out of 15000+600000
+ 3520 strings out of 467871
+ 59192 string characters out of 5418376
+ 469017 words of memory out of 5000000
+ 32402 multiletter control sequences out of 15000+600000
  637043 words of font info for 57 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 67i,7n,77p,1284b,321s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 67i,7n,77p,1284b,324s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0900.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0900.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
-Output written on main.pdf (6 pages, 153410 bytes).
+Output written on main.pdf (6 pages, 463599 bytes).
 PDF statistics:
- 383 PDF objects out of 1000 (max. 8388607)
+ 411 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 6 words of extra memory for PDF output out of 10000 (max. 10000000)
 
