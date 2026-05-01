@@ -1,0 +1,237 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\begin{document}
+\title{Markdown-based Knowledge Graph Representation for Improved Reasoning}
+\author{First Author\inst{1}\orcidID{0000-1111-2222-3333} \and
+Second Author\inst{2,3}\orcidID{1111-2222-3333-4444} \and
+Third Author\inst{3}\orcidID{2222--3333-4444-5555}}
+%
+\authorrunning{F. Author et al.}
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+\institute{Princeton University, Princeton NJ 08544, USA \and
+Springer Heidelberg, Tiergartenstr. 17, 69121 Heidelberg, Germany
+\email{lncs@springer.com}\\
+\url{http://www.springer.com/gp/computer-science/lncs} \and
+ABC Institute, Rupert-Karls-University Heidelberg, Heidelberg, Germany\\
+\email{\{abc,lncs\}@uni-heidelberg.de}}
+%
+\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+Current Retrieval-Augmented Generation (RAG) systems are limited in maintaining contextual integrity when constructing Knowledge Graphs (KG). This problem is largely due to reliance on Chunking techniques that tend to break the natural semantic boundaries of text, leading to information fragmentation and degraded inference accuracy in large language models (LLMs). In this paper, we propose a new storage and retrieval architecture that combines Markdown formatting with JSON structures to optimize knowledge representation and inference capabilities. Each Markdown file is treated as an independent node in the graph, thereby ensuring consistency and entity integrity. To efficiently handle complex data such as tables, we directly integrate JSON structures into Markdown, allowing for the full preservation of row-column relationships. Instead of segmentation by fixed length, the embedding process is performed based on Sections and Subsections, corresponding to natural semantic units. This vectorized alignment, combined with organized JSON data, ensures that each representation unit encompasses a complete topic, thereby significantly improving retrieval accuracy and enhancing the system's inference capabilities.
+
+\keywords{Knowledge Graph  \and Markdown Representation \and Large Language Models \and Retrieval-Augmented Generation \and Context Preservation.}
+\end{abstract}
+%
+%
+%
+\section{Introduction}
+\subsection{Background and Motivation}
+Retrieval-Augmented Generation (RAG) has emerged as an effective approach for mitigating hallucinations and improving access to up-to-date knowledge in large language models (LLMs) \cite{lewis2020rag,gao2023rag_survey}. To further enhance multi-step reasoning, recent work integrates Knowledge Graphs (KGs) into RAG, commonly referred to as Graph RAG \cite{edge2024graphrag,zhu2025kg2rag}. This approach enables retrieval not only based on semantic similarity but also on structured relationships between entities.
+
+However, the effectiveness of Graph RAG largely depends on the quality of graph construction from input data \cite{zhang2026rag_kg,chen2025gril}. In particular, designing knowledge representations that preserve semantic integrity while remaining interpretable and maintainable remains a key challenge.
+
+\subsection{Problem Statement}
+A significant limitation of current Knowledge Graph (KG) construction methods stems primarily from the chunking step \cite{langchain2023chunking}, which is the process of segmenting documents into smaller units. These techniques often rely on mechanical criteria such as the number of tokens or characters, rather than considering the natural semantic structure and boundaries of the text \cite{langchain2023chunking,huang2025ketrag}. This approach can lead to the fragmentation of semantically closely linked content, thereby degrading the quality of knowledge representation.
+
+The consequences of this problem can be observed in several aspects. First, nodes created from fragmented text segments may lack the necessary local context, making it difficult for language models to fully grasp the meaning of the content \cite{zhang2026rag_kg}. Second, extracting relationships from units lacking context can lead to inconsistent or unfounded connections \cite{zhu2025kg2rag,chen2025gril}, negatively impacting the overall quality of the graph and the inference efficiency of the RAG system. Finally, for structured data types like tables, converting to plain text during chunking can result in the loss of important relationships between rows and columns \cite{zhang2026rag_kg}, which is detrimental to quantitative inference tasks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/pipeline_overview.png}
+\caption{
+Overview of existing Retrieval-Augmented Generation (RAG) pipelines. 
+The figure illustrates standard workflows, including document chunking, embedding, retrieval, and generation. 
+It highlights how chunk-based processing introduces fragmentation and limits the ability to capture global context across documents.
+}
+\label{fig:rag_pipeline_overview}
+\end{figure*}
+
+\subsection{Key Idea: Markdown-based Knowledge Graph Construction}
+We propose an architecture to improve the way knowledge is stored and retrieved by using the Markdown format as a basic representation unit. Instead of splitting the document into small segments based on length, each Markdown file is treated as an independent node in the knowledge graph. This approach aims to maintain content consistency and limit the contextual fragmentation often encountered in chunking-based methods.
+
+To support efficient retrieval, the vector representation is not built uniformly across the entire file content, but is organized into natural semantic units, specifically sections and subsections within the document. Each such unit is expected to reflect relatively complete content, thereby contributing to improved accuracy in searching and retrieving information.
+
+In addition, the hierarchical structure of Markdown through header tags (H1, H2, H3) is used to preserve the logical organization of the document. For complex structured data types like tables, JSON formatting is integrated directly into the Markdown content to maintain the intrinsic relationships of the data, such as the relationships between rows and columns, which can be degraded when converted to plain text.
+
+\section{Related Work}
+
+\subsection{Knowledge Graph Construction from Text}
+
+Early approaches to knowledge graph construction relied on rule-based and Open Information Extraction (OpenIE) methods, which extract relational triples using linguistic patterns \cite{banko2007openie}. While efficient, these approaches struggle with complex or implicit semantics.
+
+Supervised learning methods improved extraction accuracy but depend on large annotated datasets and predefined relation schemas, limiting their scalability \cite{devlin2019bert}. More recently, large language models (LLMs) enable flexible knowledge extraction in few-shot or zero-shot settings, capturing richer semantic relationships \cite{zhang2026rag_kg,chen2025gril}.
+
+\subsection{Retrieval-Augmented Generation (RAG) and Graph RAG}
+
+Traditional RAG systems retrieve relevant text segments based on semantic similarity in embedding space \cite{lewis2020rag,karpukhin2020dpr}. While effective, they often return fragmented evidence and lack mechanisms for structured reasoning \cite{gao2023rag_survey}.
+
+Graph RAG extends this paradigm by organizing knowledge as graphs, enabling relational retrieval and multi-hop reasoning \cite{edge2024graphrag,zhu2025kg2rag}. However, most existing approaches still rely on chunk-based knowledge extraction, which introduces context fragmentation and limits the quality of the constructed graph \cite{min2025kg_construction,huang2025ketrag}.
+
+\subsection{Chunking-based Document Processing}
+
+Chunking is widely used in RAG pipelines to enable scalable retrieval \cite{langchain2023chunking}. However, chunk boundaries are typically defined heuristically, often breaking semantic units and causing context loss. This fragmentation degrades embedding quality and negatively impacts downstream reasoning and retrieval performance.
+
+\subsection{Structure-aware Representations}
+
+Recent work leverages document structure (e.g., HTML, XML, Markdown) to improve representation learning by incorporating hierarchical signals \cite{peters2018elmo}. Some approaches use structural elements such as headings for segmentation, leading to more coherent text units \cite{zhang2026rag_kg,huang2025ketrag}.
+
+However, these methods primarily treat structure as auxiliary information for segmentation rather than as a fundamental unit of knowledge representation. In contrast, we propose to treat each Markdown document as a semantically complete node in the Knowledge Graph, preserving full context while enabling structure-aware retrieval and reasoning.
+
+\section{Problem Analysis}
+
+\subsection{Standard Pipeline}
+% (Add pipeline figure here)
+
+\subsection{Context Loss in Chunking}
+
+Context fragmentation arises when segmentation prioritizes length constraints over semantic structure. We identify three key effects:
+
+First, \textit{structural splitting} occurs when coherent units (e.g., definitions or arguments) are divided across multiple chunks, breaking information continuity.
+
+Second, \textit{dependency disruption} appears when referential links (e.g., pronouns or logical connectors) are separated from their targets, making local interpretation unreliable.
+
+Third, \textit{global coherence degradation} emerges when related information is scattered across distant chunks, hindering consistent knowledge reconstruction, especially in multi-step reasoning.
+
+These issues highlight the limitations of size-based segmentation and motivate structure-aware approaches for preserving context.
+
+\begin{figure}[t]
+\centering
+
+\begin{subfigure}[t]{0.32\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fragment_a.png}
+\caption{Structural splitting}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.32\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fragment_b.png}
+\caption{Dependency disruption}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.32\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fragment_c.png}
+\caption{Global coherence degradation}
+\end{subfigure}
+
+\caption{
+Illustration of context fragmentation caused by chunking: 
+(a) structural splitting, 
+(b) dependency disruption, and 
+(c) global coherence degradation.
+}
+\label{fig:context_fragmentation}
+\end{figure}
+
+\subsection{Impact on Reasoning and Graph Quality}
+
+Fragmentation at the data level propagates to the knowledge layer, degrading both graph quality and reasoning performance.
+
+First, incomplete context leads to \textit{incorrect edges}, where models infer spurious or inaccurate relations \cite{zhu2025kg2rag,chen2025gril,mavromatis2025gnnrag,hu2025remindrag}.
+
+Second, \textit{missing relations} arise when related entities are distributed across different chunks, preventing the identification of indirect or transitive connections.
+
+Third, fragmentation exacerbates \textit{hallucination}, as models attempt to fill missing information with unsupported inferences \cite{lewis2020rag,gao2023rag_survey}.
+
+Ultimately, these issues create a \textit{reasoning bottleneck}: without coherent context, models fail to construct consistent global representations, limiting their ability to perform complex inference \cite{zhang2026rag_kg,hu2025remindrag}.
+
+These findings emphasize the need for context-preserving representations to improve both graph construction and downstream reasoning.
+
+\section{Proposed Method: Markdown-based Knowledge Graph}
+
+\subsection{Overview of the Proposed Pipeline}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/proposed_pipeline.png}
+\caption{
+Overview of the proposed pipeline, including Markdown conversion, structure-based node definition, section-level embedding, and LLM-based graph construction.
+}
+\label{fig:proposed_pipeline}
+\end{figure*}
+
+\subsection{Markdown Conversion}
+
+We first convert input documents (e.g., PDF, DOCX, HTML) into a unified Markdown representation. This step standardizes heterogeneous inputs while preserving structural elements such as headings, lists, and tables.
+
+Unlike plain-text processing, Markdown retains hierarchical organization, which provides explicit signals for semantic segmentation. Headings naturally define coherent content boundaries, allowing each section to serve as a meaningful unit for downstream representation and graph construction.
+
+\subsection{Node Definition from Markdown Structure}
+
+We redefine graph nodes as semantically coherent units derived from document structure rather than fixed-length chunks. Each Markdown document or section is treated as a node, ensuring that it represents a complete topic or entity.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/node_example.png}
+\caption{
+Example of node definition from a structured Markdown document.
+}
+\label{fig:node_example}
+\end{figure}
+
+Compared to chunk-based segmentation, which relies on heuristic length constraints, structure-based nodes preserve semantic integrity and avoid context fragmentation.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.48\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/node_chunk.png}
+\caption{Chunk-based nodes}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/node_markdown.png}
+\caption{Markdown-based nodes}
+\end{subfigure}
+\caption{
+Comparison between chunk-based and structure-based node definitions.
+}
+\label{fig:node_definition}
+\end{figure}
+
+This design ensures that the model always operates on complete context during retrieval and reasoning. At the same time, internal structure (e.g., subsections) can be leveraged for fine-grained embedding, enabling a balance between global context preservation and computational efficiency.
+
+\subsection{Graph Construction with LLMs}
+
+After defining nodes, we construct edges using a large language model (LLM).
+
+Unlike prior approaches that rely on fragmented inputs \cite{min2025kg_construction,chen2025gril}, our method provides full node-level context, enabling more reliable relation extraction.
+
+Using structured prompts, the LLM identifies both explicit and implicit relationships (e.g., dependencies, similarities, causality), producing a more expressive graph that supports multi-step reasoning.
+
+To improve robustness, we optionally apply a filtering stage to remove low-confidence edges, reducing noise and improving graph quality.
+
+Overall, this pipeline shifts graph construction from fragment-level extraction to context-aware node-level reasoning, enabling more accurate and coherent knowledge graphs.
+
+%\section{Experimental Setup}
+%\subsection{Datasets}
+
+%\subsection{Baselines}
+
+%\subsection{Evaluation Metrics}
+
+%\section{Results}
+%\subsection{Quantitative Results}
+
+%\subsection{Qualitative Analysis}
+
+%\subsection{Case Study: Reasoning Improvement}
+
+%\section{Conclusion and Future Work}
+%\subsection{Summary of Contributions}
+
+%\subsection{Limitations}
+
+%\subsection{Future Directions}
+
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}

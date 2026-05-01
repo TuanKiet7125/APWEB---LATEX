@@ -1,0 +1,83 @@
+TỐI ƯU HÓA CẤU TRÚC LƯU TRỮ
+KNOWLEDGE GRAPH DỰA TRÊN
+ĐỊNH DẠNG MARKDOWN ĐỂ CẢI
+THIỆN NĂNG LỰC SUY LUẬN
+Bản Đề Xuất Dự Án
+Ngày 20 tháng 4 năm 2026
+Tóm tắt nội dung
+Đề xuất này trình bày một phương pháp tiếp cận mới trong việc xây dựng và
+lưu trữ Knowledge Graph (KG) từ tài liệu văn bản. Thay vì sử dụng kỹ thuật
+"chunking"truyền thống vốn dễ làm mất ngữ cảnh của đoạn văn (passage) và dẫn
+đến sai lệch trong suy luận (reasoning) của LLM, chúng tôi đề xuất quy trình chuyển
+đổi tài liệu sang định dạng Markdown. Mỗi tệp Markdown (hoặc các section bên
+trong) sẽ đóng vai trò là một Node bảo toàn trọn vẹn ngữ nghĩa, sau đó sử dụng
+LLM để trích xuất và kết nối các Node này thành Graph. Phương pháp này giúp
+tối ưu hóa luồng dữ liệu và nâng cao độ chính xác cho các hệ thống Graph RAG.
+1 Vấn đề của các phương pháp hiện tại
+Hiện nay, các quy trình xây dựng Knowledge Graph (KG) phục vụ cho truy xuất thông
+tin (RAG) thường tuân theo pipeline tiêu chuẩn sau:
+Tài liệu (Document)→Chunking (Chia nhỏ)→Nút (Node)→Đồ thị
+(Graph)
+Hạn chế cốt lõi:
+•Mất ngữ cảnh cục bộ (Context Loss):Quá trình chunking (thường dựa trên
+số lượng token hoặc ký tự) mang tính chất cơ học. Việc cắt ngang một đoạn văn
+bản có thể chia tách các thông tin có liên kết chặt chẽ về mặt ngữ nghĩa, làm mất
+đi bối cảnh của toàn bộ passage.
+•Suy luận sai lệch (Hallucination & Bad Reasoning):Khi các LLM hoặc
+Graph Engine cố gắng thực hiện reasoning trên các Node (được tạo ra từ các chunk
+bị thiếu hụt ngữ cảnh), hệ thống không có đủ thông tin nền, dẫn đến việc rút trích
+các mối quan hệ (edges) bị sai, thiếu logic hoặc sinh ra ảo giác.
+1
+2 Phương pháp đề xuất
+Để khắc phục vấn đề trên, chúng tôi đề xuất một pipeline lưu trữ dữ liệu mới, tận dụng
+cấu trúc tự nhiên của định dạngMarkdown:
+Tài liệu (Document)→Markdown→Đồ thị (Graph)
+2.1 Chi tiết quá trình thực hiện
+1.Chuyển đổi tài liệu sang Markdown:Mọi tài liệu đầu vào (PDF, Word, HTML)
+sẽ được parse trực tiếp thành file Markdown. Việc này giữ nguyên được cấu trúc
+phân cấp logic của tài liệu gốc thông qua các thẻ Heading (H1, H2, H3), lists, và
+tables.
+2.Định nghĩa Node dựa trên cấu trúc Markdown:Thay vì chia nhỏ (chunking)
+theo token, mỗi file Markdown (hoặc mỗi Section phân tách bởi các Heading trong
+file) sẽ được coi là mộtNode độc lập. Điều này đảm bảo mỗi Node chứa trọn vẹn
+một ý tưởng hoặc một chủ đề hoàn chỉnh.
+3.Kết nối Đồ thị bằng LLM:Đưa toàn bộ nội dung của các file/section Markdown
+vào LLM. LLM sẽ đọc hiểu ngữ cảnh hoàn chỉnh của từng Node và tự động suy
+luận để tìm ra các mối quan hệ (Edges), từ đó kết nối các file/section lại với nhau
+thành một Knowledge Graph.
+3 Ưu điểm và Lợi ích dự kiến
+Việc áp dụng pipelineDocument→Markdown→Graphmang lại những lợi ích vượt
+trội:
+•Bảo toàn 100% Ngữ cảnh (Contextual Integrity):Do không phụ thuộc vào
+kỹ thuật chunking cơ học, hệ thống tránh được tình trạng đứt gãy thông tin. LLM
+có cái nhìn toàn cảnh về đoạn văn (passage), từ đó lý giải chính xác nội dung.
+•Cải thiện chất lượng Suy luận (Enhanced Reasoning):Khi truy vấn, hệ
+thống RAG có thể lấy trực tiếp toàn bộ một section từ file Markdown. LLM có đầy
+đủ thông tin từ trên xuống dưới của một chủ đề để thực hiện các bước reasoning
+logic và chính xác hơn.
+•Dễdànglưutrữvàtheodõi(Human-readableStorage):ĐịnhdạngMarkdown
+lưu trữ dưới dạng text thuần cực kỳ nhẹ, dễ dàng kiểm soát phiên bản (version
+control như Git), và con người có thể đọc/sửa lỗi các Node một cách dễ dàng mà
+không cần qua các công cụ giải mã phức tạp.
+•Tối ưu hóa tài nguyên Indexing:Việc nhóm các thông tin theo cấu trúc Heading
+của Markdown giúp giảm thiểu số lượng Node không cần thiết, làm cho đồ thị bớt
+"nhiễu"và tăng tốc độ duyệt đồ thị (Graph Traversal).
+4 Kế hoạch triển khai sơ bộ
+•Giai đoạn 1 (Xử lý dữ liệu):Xây dựng module Parser chuyển đổi chính xác các
+định dạng tài liệu (PDF, DOCX) sang Markdown, đảm bảo giữ nguyên cấu trúc
+2
+Heading.
+•Giai đoạn 2 (Xây dựng Graph Engine):Phát triển thuật toán ánh xạ mỗi
+file/section Markdown thành một thực thể (Entity/Node). Thiết kế prompt tối ưu
+hóa cho LLM để rút trích mối quan hệ giữa các section này.
+•Giai đoạn 3 (Tích hợp & Đánh giá):Xây dựng luồng truy vấn (Query Pipeline).
+Tiến hành test A/B để so sánh độ chính xác của câu trả lời (Reasoning Accuracy)
+giữa phương pháp RAG dùng chunking truyền thống và phương pháp Graph RAG
+dùng định dạng Markdown.
+5 Kết luận
+Ý tưởng lưu trữ dữ liệu tài liệu dưới định dạng Markdown để xây dựng Knowledge Graph
+là một cách tiếp cận mang tính thực tiễn cao. Bằng cách tôn trọng ranh giới ngữ nghĩa
+tự nhiên của tài liệu thay vì chia cắt cơ học, phương pháp này hứa hẹn giải quyết triệt
+để điểm nghẽn về "context loss", qua đó mở khóa toàn bộ tiềm năng suy luận phức tạp
+của các mô hình LLM tiên tiến hiện nay.
+3

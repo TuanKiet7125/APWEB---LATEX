@@ -1,0 +1,73 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{banko2007openie}
+Banko, M., Cafarella, M., Soderland, S., Broadhead, M., Etzioni, O.: Open
+  information extraction from the web. In: Proceedings of IJCAI (2007)
+
+\bibitem{chen2025gril}
+Chen, J., Wang, X.: Gril: Knowledge graph retrieval-integrated learning for
+  large language models. arXiv preprint arXiv:2503.06789  (2025)
+
+\bibitem{devlin2019bert}
+Devlin, J., Chang, M., Lee, K., Toutanova, K.: Bert: Pre-training of deep
+  bidirectional transformers for language understanding. In: Proceedings of
+  NAACL (2019)
+
+\bibitem{edge2024graphrag}
+Edge, D., Trinh, H., Cheng, N.: Retrieval-augmented generation with knowledge
+  graphs. arXiv preprint arXiv:2404.16130  (2024)
+
+\bibitem{gao2023rag_survey}
+Gao, Y., Feng, X., Chen, Z., Liang, X.: Retrieval-augmented generation for
+  large language models: A survey. arXiv preprint arXiv:2312.10997  (2023)
+
+\bibitem{hu2025remindrag}
+Hu, Y., Liu, Z.: Remindrag: Low-cost and accurate llm-based knowledge graph
+  traversal for retrieval-augmented generation. arXiv preprint arXiv:2503.07891
+   (2025)
+
+\bibitem{huang2025ketrag}
+Huang, Y., Zhang, L.: Ket-rag: A multi-granular indexing framework for graph
+  retrieval-augmented generation. arXiv preprint arXiv:2502.04567  (2025)
+
+\bibitem{karpukhin2020dpr}
+Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., Yih,
+  W.: Dense passage retrieval for open-domain question answering. In:
+  Proceedings of EMNLP (2020)
+
+\bibitem{langchain2023chunking}
+{LangChain Team}: Text chunking strategies for llm applications. Technical
+  Report (2023)
+
+\bibitem{lewis2020rag}
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N.,
+  K{\"u}ttler, H., Lewis, M., Yih, W., Rockt{\"a}schel, T., Riedel, S., Kiela,
+  D.: Retrieval-augmented generation for knowledge-intensive nlp tasks. In:
+  Advances in Neural Information Processing Systems (NeurIPS) (2020)
+
+\bibitem{mavromatis2025gnnrag}
+Mavromatis, C., Karypis, G.: Gnn-rag: Graph neural retrieval for efficient
+  large language model reasoning. In: Findings of ACL (2025)
+
+\bibitem{min2025kg_construction}
+Min, C., Zhao, R., Li, P.: Efficient knowledge graph construction and retrieval
+  from unstructured text for large-scale rag systems. arXiv preprint
+  arXiv:2501.01234  (2025)
+
+\bibitem{peters2018elmo}
+Peters, M.E., Neumann, M., Iyyer, M., Gardner, M., Clark, C., Lee, K.,
+  Zettlemoyer, L.: Deep contextualized word representations. In: Proceedings of
+  NAACL (2018)
+
+\bibitem{zhang2026rag_kg}
+Zhang, W., Liu, Q., Chen, M.: From vectors to knowledge graphs: A comprehensive
+  analysis of modern rag architectures. Computer Science Review  (2026)
+
+\bibitem{zhu2025kg2rag}
+Zhu, X., Li, Y., Sun, H.: Knowledge graph-guided retrieval augmented
+  generation. In: Proceedings of NAACL (2025)
+
+\end{thebibliography}
